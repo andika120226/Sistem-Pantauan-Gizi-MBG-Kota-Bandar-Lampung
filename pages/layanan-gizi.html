@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Layanan Gizi Sistem Pantauan Gizi MBG Kota Bandar Lampung - Kalkulator BMI dan Dashboard Transparansi."
+    />
+    <meta
+      name="keywords"
+      content="layanan gizi, BMI, kalkulator kesehatan, transparansi, bandar lampung"
+    />
+
+    <title>Layanan Gizi - Sistem Pantauan Gizi MBG Kota Bandar Lampung</title>
+    <link rel="stylesheet" href="../css/style-new.css" />
+  </head>
+  <body>
+    <!-- HEADER & NAVIGATION -->
+    <header>
+      <nav class="navbar">
+        <div class="navbar-brand">
+          <img
+            src="../assets/logo-mbg.png"
+            alt="Logo Sistem Pantauan Gizi MBG Kota Bandar Lampung"
+            class="navbar-logo"
+          />
+          <div class="brand-text">
+            <span>Sistem Pantauan Gizi MBG</span>
+            <small>Kota Bandar Lampung</small>
+          </div>
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        <nav>
+          <button class="menu-close" aria-label="Close menu">✕</button>
+          <ul>
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="profile.html">Profil</a></li>
+            <li><a href="news.html">Berita & Artikel</a></li>
+            <li><a href="layanan-gizi.html">Layanan Gizi</a></li>
+            <li><a href="kontak-aduan.html">Kontak & Aduan</a></li>
+          </ul>
+        </nav>
+      </nav>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section
+      class="hero"
+      style="
+        background: linear-gradient(135deg, #2c3e50 0%, #27ae60 100%);
+        min-height: 300px;
+        padding: 4rem 2rem;
+      "
+    >
+      <div class="hero-content">
+        <h1>Layanan Gizi</h1>
+        <p class="hero-description">
+          Hitung status gizi Anda dan lihat transparansi program kami secara
+          real-time
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Kalkulator Status Gizi (BMI)</h2>
+        <div style="text-align: center; margin-bottom: 2rem">
+          <img
+            src="../assets/OIP (9).jpg"
+            alt="Konsultasi Gizi"
+            style="
+              display: block;
+              margin: 0 auto 1.5rem;
+              max-width: 100%;
+              height: auto;
+              border-radius: 8px;
+              max-height: 300px;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            "
+          />
+        </div>
+        <p style="text-align: center; margin-bottom: 2rem; font-size: 1.05rem">
+          Body Mass Index (BMI) adalah ukuran lemak tubuh berdasarkan tinggi dan
+          berat badan. Gunakan kalkulator di bawah untuk mengetahui status gizi
+          Anda.
+        </p>
+
+        <!-- BMI CALCULATOR -->
+        <div class="calculator">
+          <h3 style="text-align: center; margin-bottom: 2rem">
+            Hitung BMI Anda Sekarang
+          </h3>
+
+          <form style="max-width: 500px; margin: 0 auto">
+            <div class="calculator-group">
+              <div>
+                <label for="weight">Berat Badan (kg)</label>
+                <input
+                  type="number"
+                  id="weight"
+                  placeholder="Contoh: 70"
+                  step="0.1"
+                />
+              </div>
+              <div>
+                <label for="height">Tinggi Badan (cm)</label>
+                <input
+                  type="number"
+                  id="height"
+                  placeholder="Contoh: 170"
+                  step="0.1"
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="calculateBMI()"
+              style="width: 100%"
+            >
+              Hitung BMI
+            </button>
+          </form>
+
+          <div id="bmiResult"></div>
+        </div>
+
+        <!-- BMI CATEGORIES -->
+        <div style="margin-top: 3rem">
+          <h3 style="text-align: center; margin-bottom: 2rem">
+            Kategori Status Gizi
+          </h3>
+          <div class="grid-4">
+            <div class="card text-center">
+              <div class="card-body">
+                <h4 style="color: #3498db">Kurus</h4>
+                <p style="font-size: 1.2rem; margin: 0.5rem 0; color: #3498db">
+                  <strong>BMI &lt; 18.5</strong>
+                </p>
+                <p class="text-light" style="font-size: 0.9rem">
+                  Diperlukan peningkatan asupan kalori dan nutrisi
+                </p>
+              </div>
+            </div>
+
+            <div class="card text-center">
+              <div class="card-body">
+                <h4 style="color: #27ae60">Normal</h4>
+                <p style="font-size: 1.2rem; margin: 0.5rem 0; color: #27ae60">
+                  <strong>BMI 18.5-24.9</strong>
+                </p>
+                <p class="text-light" style="font-size: 0.9rem">
+                  Pertahankan gaya hidup sehat dan gizi seimbang
+                </p>
+              </div>
+            </div>
+
+            <div class="card text-center">
+              <div class="card-body">
+                <h4 style="color: #f39c12">Gemuk</h4>
+                <p style="font-size: 1.2rem; margin: 0.5rem 0; color: #f39c12">
+                  <strong>BMI 25-29.9</strong>
+                </p>
+                <p class="text-light" style="font-size: 0.9rem">
+                  Mulai program diet dan olahraga teratur
+                </p>
+              </div>
+            </div>
+
+            <div class="card text-center">
+              <div class="card-body">
+                <h4 style="color: #e74c3c">Obesitas</h4>
+                <p style="font-size: 1.2rem; margin: 0.5rem 0; color: #e74c3c">
+                  <strong>BMI ≥ 30</strong>
+                </p>
+                <p class="text-light" style="font-size: 0.9rem">
+                  Konsultasi dengan dokter atau ahli gizi
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPARENCY DASHBOARD -->
+    <section class="bg-light">
+      <div class="container">
+        <h2 class="section-title">Dashboard Transparansi Program</h2>
+        <p style="text-align: center; margin-bottom: 2rem; font-size: 1.05rem">
+          Pantau status laporan gizi dan distribusi makanan di wilayah Anda
+          secara real-time
+        </p>
+
+        <!-- STATISTICS -->
+        <div class="grid-3" style="margin-bottom: 3rem">
+          <div class="card text-center">
+            <div class="card-body">
+              <div
+                style="font-size: 2.5rem; color: #27ae60; margin-bottom: 0.5rem"
+              >
+                15,240
+              </div>
+              <h4>Total Makanan Terdistribusi</h4>
+              <p class="text-light" style="margin-top: 0.5rem">
+                Sejak 17 Agustus 2025
+              </p>
+            </div>
+          </div>
+
+          <div class="card text-center">
+            <div class="card-body">
+              <div
+                style="font-size: 2.5rem; color: #e74c3c; margin-bottom: 0.5rem"
+              >
+                8,542
+              </div>
+              <h4>Keluarga Terlayani</h4>
+              <p class="text-light" style="margin-top: 0.5rem">
+                Dari 11 wilayah Bandar Lampung
+              </p>
+            </div>
+          </div>
+
+          <div class="card text-center">
+            <div class="card-body">
+              <div
+                style="font-size: 2.5rem; color: #3498db; margin-bottom: 0.5rem"
+              >
+                847
+              </div>
+              <h4>Laporan Gizi Diproses</h4>
+              <p class="text-light" style="margin-top: 0.5rem">
+                Dalam bulan ini
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORT STATUS TABLE -->
+        <h3 style="margin-bottom: 1.5rem">Status Laporan Gizi per Wilayah</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Wilayah</th>
+              <th>Laporan Diterima</th>
+              <th>Diproses</th>
+              <th>Selesai</th>
+              <th>Status</th>
+              <th>Terakhir Update</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kedaton</strong></td>
+              <td>245</td>
+              <td>12</td>
+              <td>233</td>
+              <td><span class="badge badge-success">Aktif</span></td>
+              <td>Hari ini</td>
+            </tr>
+            <tr>
+              <td><strong>Tanjungkarang Pusat</strong></td>
+              <td>178</td>
+              <td>8</td>
+              <td>170</td>
+              <td><span class="badge badge-success">Aktif</span></td>
+              <td>Hari ini</td>
+            </tr>
+            <tr>
+              <td><strong>Tanjungkarang Timur</strong></td>
+              <td>156</td>
+              <td>5</td>
+              <td>151</td>
+              <td><span class="badge badge-success">Aktif</span></td>
+              <td>Kemarin</td>
+            </tr>
+            <tr>
+              <td><strong>Tanjungkarang Barat</strong></td>
+              <td>189</td>
+              <td>15</td>
+              <td>174</td>
+              <td><span class="badge badge-warning">Menunggu</span></td>
+              <td>Hari ini</td>
+            </tr>
+            <tr>
+              <td><strong>Teluk Betung Utara</strong></td>
+              <td>234</td>
+              <td>10</td>
+              <td>224</td>
+              <td><span class="badge badge-success">Aktif</span></td>
+              <td>Hari ini</td>
+            </tr>
+            <tr>
+              <td><strong>Teluk Betung Selatan</strong></td>
+              <td>201</td>
+              <td>6</td>
+              <td>195</td>
+              <td><span class="badge badge-success">Aktif</span></td>
+              <td>2 hari lalu</td>
+            </tr>
+            <tr>
+              <td><strong>Teluk Betung Barat</strong></td>
+              <td>167</td>
+              <td>9</td>
+              <td>158</td>
+              <td><span class="badge badge-success">Aktif</span></td>
+              <td>Hari ini</td>
+            </tr>
+            <tr>
+              <td><strong>Panjang</strong></td>
+              <td>213</td>
+              <td>11</td>
+              <td>202</td>
+              <td><span class="badge badge-success">Aktif</span></td>
+              <td>Hari ini</td>
+            </tr>
+            <tr>
+              <td><strong>Sukarame</strong></td>
+              <td>176</td>
+              <td>7</td>
+              <td>169</td>
+              <td><span class="badge badge-success">Aktif</span></td>
+              <td>Kemarin</td>
+            </tr>
+            <tr>
+              <td><strong>Labuhan Ratu</strong></td>
+              <td>154</td>
+              <td>4</td>
+              <td>150</td>
+              <td><span class="badge badge-success">Aktif</span></td>
+              <td>3 hari lalu</td>
+            </tr>
+            <tr>
+              <td><strong>Bukit Kemuning</strong></td>
+              <td>128</td>
+              <td>2</td>
+              <td>126</td>
+              <td><span class="badge badge-success">Aktif</span></td>
+              <td>Hari ini</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DISTRIBUTION OVERVIEW -->
+    <section>
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 2rem">
+          <img
+            src="../assets/OIP (11).jpg"
+            alt="Program Distribusi Makanan"
+            style="
+              display: block;
+              margin: 0 auto;
+              max-width: 100%;
+              height: auto;
+              border-radius: 8px;
+              max-height: 300px;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            "
+          />
+        </div>
+        <h2 class="section-title">Distribusi Makanan Bulan Ini</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-header">
+              <h4 style="margin: 0">Makanan Pokok</h4>
+            </div>
+            <div class="card-body">
+              <div
+                style="
+                  font-size: 1.8rem;
+                  color: #27ae60;
+                  margin-bottom: 0.5rem;
+                  font-weight: 700;
+                "
+              >
+                2,450 kg
+              </div>
+              <p class="text-light">Beras, tepung, gandum</p>
+              <div
+                style="
+                  margin-top: 1rem;
+                  padding: 1rem;
+                  background-color: #ecf0f1;
+                  border-radius: 4px;
+                "
+              >
+                <p style="font-size: 0.85rem; margin: 0">
+                  <strong>Penerima:</strong> 1.225 keluarga
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h4 style="margin: 0">Protein & Nutrisi</h4>
+            </div>
+            <div class="card-body">
+              <div
+                style="
+                  font-size: 1.8rem;
+                  color: #3498db;
+                  margin-bottom: 0.5rem;
+                  font-weight: 700;
+                "
+              >
+                1,840 unit
+              </div>
+              <p class="text-light">Telur, ikan, susu, daging</p>
+              <div
+                style="
+                  margin-top: 1rem;
+                  padding: 1rem;
+                  background-color: #ecf0f1;
+                  border-radius: 4px;
+                "
+              >
+                <p style="font-size: 0.85rem; margin: 0">
+                  <strong>Penerima:</strong> 920 keluarga
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h4 style="margin: 0">Sayur & Buah</h4>
+            </div>
+            <div class="card-body">
+              <div
+                style="
+                  font-size: 1.8rem;
+                  color: #f39c12;
+                  margin-bottom: 0.5rem;
+                  font-weight: 700;
+                "
+              >
+                3,120 kg
+              </div>
+              <p class="text-light">Sayuran segar dan buah</p>
+              <div
+                style="
+                  margin-top: 1rem;
+                  padding: 1rem;
+                  background-color: #ecf0f1;
+                  border-radius: 4px;
+                "
+              >
+                <p style="font-size: 0.85rem; margin: 0">
+                  <strong>Penerima:</strong> 1.560 keluarga
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUTRITIONAL TIPS -->
+    <section class="bg-light">
+      <div class="container">
+        <h2 class="section-title">Tips Nutrisi Sehat</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🥗 Gizi Seimbang</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-text">Setiap hidangan utama harus mengandung:</p>
+              <ul style="line-height: 1.8; padding-left: 1.5rem">
+                <li><strong>40% Karbohidrat</strong> (nasi, gandum, roti)</li>
+                <li>
+                  <strong>30% Protein</strong> (telur, ikan, daging, kacang)
+                </li>
+                <li>
+                  <strong>20% Lemak Sehat</strong> (minyak zaitun, kacang)
+                </li>
+                <li><strong>10% Vitamin & Mineral</strong> (sayur, buah)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">💧 Minum Air yang Cukup</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-text">Kebutuhan air harian:</p>
+              <ul style="line-height: 1.8; padding-left: 1.5rem">
+                <li><strong>Anak 6-8 tahun:</strong> 1.2 liter per hari</li>
+                <li>
+                  <strong>Anak 9-13 tahun:</strong> 1.4-1.6 liter per hari
+                </li>
+                <li><strong>Remaja & Dewasa:</strong> 2-3 liter per hari</li>
+                <li><strong>Ibu Hamil:</strong> 2.3 liter per hari</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🍽️ Jadwal Makan Teratur</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-text">Makan teratur membantu metabolisme:</p>
+              <ul style="line-height: 1.8; padding-left: 1.5rem">
+                <li>
+                  <strong>Sarapan:</strong> 06:00-07:00 (25% kalori harian)
+                </li>
+                <li><strong>Snack Pagi:</strong> 09:00-10:00 (5% kalori)</li>
+                <li><strong>Makan Siang:</strong> 12:00-13:00 (30% kalori)</li>
+                <li><strong>Snack Sore:</strong> 15:00-16:00 (10% kalori)</li>
+                <li><strong>Makan Malam:</strong> 18:00-19:00 (30% kalori)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🏃 Aktivitas Fisik</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-text">Rekomendasi aktivitas fisik harian:</p>
+              <ul style="line-height: 1.8; padding-left: 1.5rem">
+                <li><strong>Anak 6-17 tahun:</strong> 60 menit setiap hari</li>
+                <li>
+                  <strong>Dewasa:</strong> 150 menit per minggu (moderate)
+                </li>
+                <li>
+                  <strong>Lansia:</strong> 150 menit per minggu + latihan
+                  kekuatan
+                </li>
+                <li>
+                  <strong>Catatan:</strong> Lebih baik aktivitas ringan teratur
+                  daripada jarang
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Sistem Pantauan Gizi MBG Kota Bandar Lampung</h4>
+          <p>Sistem pantauan gizi terpadu untuk masyarakat Bandar Lampung</p>
+          <p><strong>Gizi Terjaga, Generasi Lampung Berjaya</strong></p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="profile.html">Profil</a></li>
+            <li><a href="news.html">Berita & Artikel</a></li>
+            <li><a href="layanan-gizi.html">Layanan Gizi</a></li>
+            <li><a href="kontak-aduan.html">Kontak & Aduan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Wilayah Layanan</h4>
+          <ul>
+            <li>Kedaton</li>
+            <li>Tanjungkarang</li>
+            <li>Teluk Betung</li>
+            <li>Panjang</li>
+            <li>Sukarame</li>
+            <li>dan 6 wilayah lainnya</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Kontak</h4>
+          <ul>
+            <li>📧 <a href="mailto:info@sip-mbg.id">info@sip-mbg.id</a></li>
+            <li>📱 <a href="tel:+628123456789">+62 812 3456 789</a></li>
+            <li>📍 Bandar Lampung, Lampung</li>
+            <li>🕐 Senin - Jumat: 08:00 - 16:00</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Sosial Media</h4>
+          <div class="social-links">
+            <a
+              href="https://wa.me/6282177717771"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="WhatsApp Pemkot Bandar Lampung"
+              aria-label="WhatsApp"
+            >
+              📱
+            </a>
+            <a
+              href="https://www.instagram.com/bandarlampungkota"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="Instagram @bandarlampungkota"
+              aria-label="Instagram"
+            >
+              📷
+            </a>
+            <a
+              href="https://twitter.com/bandarlampungkota"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="Twitter @bandarlampungkota"
+              aria-label="Twitter"
+            >
+              🐦
+            </a>
+            <a
+              href="https://www.facebook.com/pemkotbandarlampung"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="Facebook Pemkot Bandar Lampung"
+              aria-label="Facebook"
+            >
+              👥
+            </a>
+            <a
+              href="https://www.youtube.com/@bandarlampungkota"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="YouTube Bandar Lampung Kota"
+              aria-label="YouTube"
+            >
+              📺
+            </a>
+            <a
+              href="https://bandarlampungkota.go.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="Website Pemkot Bandar Lampung"
+              aria-label="Website"
+            >
+              🌐
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 Sistem Pantauan Gizi MBG Kota Bandar Lampung. Semua hak
+          dilindungi. | Dibangun untuk masyarakat yang lebih sehat.
+        </p>
+      </div>
+    </footer>
+
+    <script src="../js/script-new.js"></script>
+  </body>
+</html>
